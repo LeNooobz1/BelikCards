@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Belik Cards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:22px 15px;background:radial-gradient(ellipse at 50% 25%,#193942,#111d28 45%,#090e16);color:#fbf7ec;font:16px system-ui,sans-serif}
+main{width:min(100%,404px)}header{text-align:center;margin:0 auto 23px}h1{margin:6px 0;color:#ffda90;font:bold 38px Georgia;letter-spacing:-1px}header p{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:3.6px;color:#d4c099;margin:0}
+.cards{display:flex;justify-content:center;height:78px;align-items:end}.cards i{background:linear-gradient(145deg,#fffcf0,#eee2cc);color:#182335;display:grid;place-items:center;position:relative;font:38px Georgia;width:49px;height:67px;box-shadow:0 3px 12px #0006;border-radius:6px;transform:rotate(-19deg);margin-right:-15px}.cards i:before{content:'A';position:absolute;top:2px;left:4px;font:bold 14px Georgia}.cards i:nth-child(2){color:#b93446;transform:translateY(-9px);z-index:1}.cards i:last-child{transform:rotate(19deg);margin:0}
+section{padding:clamp(18px,5vw,28px);background:linear-gradient(145deg,#202d3b,#141b27);border:1px solid #ffffff24;border-radius:25px;box-shadow:0 17px 55px #0005}
+nav{display:flex;padding:4px;background:#0e1520;border-radius:14px;gap:4px;margin-bottom:20px}
+button,input{font:inherit;border:0;color:inherit}button{cursor:pointer;font-weight:650;min-height:44px;border-radius:11px;background:none;touch-action:manipulation}nav button{flex:1;color:#b7c2ce;font-size:15px}nav [aria-pressed=true]{background:#30414f;color:#ffe1a3;box-shadow:0 2px 6px #0004}
+label{display:block;font-size:15px;font-weight:550;margin:15px 0 7px}.line{position:relative}input{background:#0d1520;border:1px solid #415163;width:100%;height:49px;padding:0 13px;border-radius:12px}input::placeholder{color:#95a1b0}input:focus,button:focus-visible{outline:2px solid #ffda90;outline-offset:1px}.line input{padding-right:54px}.eye{position:absolute;right:3px;top:2px;width:44px;display:grid;place-items:center;color:#b3c5d2}.eye[aria-pressed=true]{color:#ffda90}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7}#go{width:100%;min-height:51px;margin-top:21px;color:#291e12;background:linear-gradient(#ffe5ad,#efbc61);border-radius:14px}button:disabled{opacity:.6}#err{color:#ffafa8;font-size:14px}#err:not(:empty){margin-top:14px}footer{text-align:center;margin:20px auto 0;color:#9caec1;font-size:13px}small{display:block;color:#bccbd8;margin-top:6px;font-size:13px}
+@media(max-height:720px){body{padding-block:12px}.cards{display:none}h1{font-size:32px}header{margin-bottom:14px}section{padding:17px}footer{margin-top:12px}}
+</style></head>
+<body><main><header><div class="cards" aria-hidden="true"><i>♣</i><i>♥</i><i>♠</i></div><h1>Belik Cards</h1><p>Clube de cartas</p></header>
+<section><nav aria-label="Acesso"><button id="login" aria-pressed="true">Login</button><button id="register" aria-pressed="false">Criar conta</button></nav>
+<form id="entry" method="post"><label for="user">Usuário</label><input id="user" name="username" autocomplete="username" required minlength="3" maxlength="10" autocapitalize="none" spellcheck="false" placeholder="Seu usuário">
+<div id="hint" hidden><small>De 3 a 10 caracteres. Esse nome aparece nas mesas.</small></div>
+<label for="pw">Senha</label><div class="line"><input id="pw" type="password" name="password" autocomplete="current-password" required maxlength="128" placeholder="Sua senha"></div>
+<div id="repeat" hidden><label for="confirm">Confirmar senha</label><div class="line"><input id="confirm" type="password" name="confirm" autocomplete="new-password" maxlength="128" placeholder="Repita a senha" disabled></div></div>
+<div id="err" role="alert"></div><button type="submit" id="go">Entrar</button></form></section>
+<footer>Fichas virtuais · Sem dinheiro real</footer></main>
+<script>
+const el=id=>document.getElementById(id)
+let create=false
+for(const line of document.querySelectorAll('.line')){
+ const btn=document.createElement('button'),field=line.querySelector('input')
+ btn.type='button';btn.className='eye';btn.setAttribute('aria-label','Mostrar '+field.labels[0].textContent.toLowerCase());btn.setAttribute('aria-pressed','false')
+ btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'
+ btn.onclick=()=>{field.type=field.type==='password'?'text':'password';btn.setAttribute('aria-pressed',field.type==='text')}
+ line.append(btn)
+}
+function mode(next){
+ if(next===create)return
+ create=next;el('err').textContent=''
+ el('login').setAttribute('aria-pressed',!create);el('register').setAttribute('aria-pressed',create)
+ el('hint').hidden=el('repeat').hidden=el('confirm').disabled=!create
+ el('confirm').required=create;el('pw').autocomplete=create?'new-password':'current-password'
+ el('pw').placeholder=create?'No mínimo 8 caracteres':'Sua senha'
+ el('go').textContent=create?'Criar conta':'Entrar'
+ for(const e of document.querySelectorAll('.line input')){e.value='';e.type='password'}
+ for(const b of document.querySelectorAll('.eye'))b.setAttribute('aria-pressed',false)
+}
+el('login').onclick=()=>mode(false);el('register').onclick=()=>mode(true)
+el('entry').onsubmit=async e=>{
+ e.preventDefault()
+ const data=Object.fromEntries(new FormData(e.target)),err=el('err')
+ if(create&&data.password.length<8){err.textContent='Use pelo menos 8 caracteres na senha.';return}
+ if(create&&data.password!==data.confirm){err.textContent='As senhas não coincidem.';return}
+ const lock=v=>{for(const id of ['go','login','register'])el(id).disabled=v}
+ lock(true);err.textContent='';el('go').textContent='Aguarde…'
+ try{
+ const res=await fetch('/api/account/'+(create?'register':'login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const result=await res.json()
+ if(!res.ok){err.textContent=result.error;return}
+ location.replace(location.pathname)
+ }catch{err.textContent='Não foi possível conectar. Tente novamente.'}
+ finally{lock(false);el('go').textContent=create?'Criar conta':'Entrar'}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+</script></body></html>

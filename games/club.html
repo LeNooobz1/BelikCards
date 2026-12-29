@@ -1,0 +1,405 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Belik Cards</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#1c2631,#0c1018 75%);color:#fffaf0;font:16px system-ui,sans-serif;min-height:100dvh;--gold:#ffda90;--dim:#bcc4d2}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Georgia,serif}a{color:inherit;text-decoration:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:1px solid #ffffff20;background:#252f3e;cursor:pointer;min-height:46px;padding:10px 15px;font-weight:650;border-radius:14px}button:disabled{opacity:.42;cursor:default}button:active:not(:disabled),a:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:3px solid var(--gold)}.gold,.brand,b{color:var(--gold)}.primary{background:linear-gradient(#ffe4aa,#efbc61);color:#241a0d;border-color:#ffde95}.red{color:#ffb1aa;background:#492b35}.green{background:#117659}.row,header,.actions,.hand,.spread,.status,.brand{display:flex;align-items:center;justify-content:center;gap:10px}header,.spread{justify-content:space-between}header{min-height:68px;border-bottom:1px solid #ffffff15}.brand{font-size:26px;letter-spacing:-1px;font-weight:bold}.brand svg{width:35px;fill:var(--gold)}header h1{font-size:clamp(20px,5vw,26px)}header button,.back{background:#ffffff08;border:1px solid #ffffff24;display:grid;place-items:center;border-radius:50%;width:44px;height:44px;min-height:0;font-size:21px;padding:0}.back{font:34px/1 Georgia;padding-bottom:5px}.muted,small{color:var(--dim)}small{font-size:14px}.eyebrow{font:bold 12px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+main{margin:auto;width:min(100%,1000px);padding:0 clamp(14px,4vw,36px) max(16px,env(safe-area-inset-bottom))}.home{max-width:850px}.intro{padding:clamp(18px,4dvh,44px) 0 20px}.intro h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1px}.intro p{margin-top:7px;color:var(--dim);font-size:15px}.tiles{display:grid;gap:16px}.tile{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;padding:20px 6%;border-radius:24px;min-height:clamp(142px,21dvh,213px);background:radial-gradient(ellipse at 75% 45%,var(--light),transparent 64%),linear-gradient(110deg,var(--dark),var(--base));border:1px solid #ffffff30;box-shadow:0 9px 20px #0003;container-type:inline-size}.tile:before,.felt:before{content:"";position:absolute;inset:6px;border:1px solid #ffdf9740;border-radius:inherit;pointer-events:none}.tile:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 80% 57%,transparent 0 18px,#ffffff0b 19px,transparent 20px 31px);z-index:-2;mask-image:linear-gradient(90deg,transparent 35%,black)}.emerald{--dark:#073329;--base:#095747;--light:#28846c}.blue{--dark:#13264c;--base:#283f78;--light:#4269a4}.wine{--dark:#471b2e;--base:#832e40;--light:#b7524e}.tile h2{font-size:clamp(28px,6cqw,42px);letter-spacing:-1px;margin-bottom:6px}.tile p{font-size:clamp(14px,3cqw,17px);color:#f7eee2;max-width:45cqw}.tile .eyebrow{margin-bottom:8px;font-size:11px}.art{position:absolute;right:23%;top:52%;z-index:-1;transform:rotate(10deg);transition:transform .25s}.tile:hover .art{transform:rotate(5deg) scale(1.045)}.art .card{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));transform-origin:50% 115%;font-size:clamp(60px,18cqw,109px);box-shadow:0 4px 14px #0006}.art .chip{position:absolute;left:3cqw;top:5cqw;font-size:clamp(37px,9cqw,63px);transform:rotate(-25deg)}.art .chip+.chip{left:8cqw;top:5.5cqw;background-color:#1f3759}
+.card{font:bold clamp(52px,9vw,82px)/1 Georgia;position:relative;width:1em;aspect-ratio:.71;background:linear-gradient(135deg,#fffdf4,#eee6d7);color:#1e2431;border-radius:.095em;box-shadow:0 4px 9px #0005;flex:none;display:grid;place-items:center;user-select:none}.card i,.card u{position:absolute;font:700 .32em/1 Georgia;left:8%;top:5%;text-decoration:none}.card u{inset:auto 8% 5% auto;transform:rotate(180deg)}.card em{font:normal .73em/1 Georgia}.hearts{color:#c73542}.down{background:repeating-linear-gradient(45deg,#ffffff22 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,#ffffff22 0 1px,transparent 1px 5px),#8c3445;border:.04em solid #ffe4af;box-shadow:inset 0 0 0 2px #973a4a,inset 0 0 0 3px #f8ce80,0 3px 6px #0005}.down em{font-size:.48em;color:#ffdb95;text-shadow:0 2px 2px #0005}.chip{display:grid;place-items:center;border-radius:50%;background:#bb3641;border:.11em dashed #fff1c8;box-shadow:inset 0 0 0 2px #0004,0 3px #853c34,0 6px 5px #0004;height:1em;width:1em}.chip:before{content:"♠";display:grid;place-items:center;color:#fff1c8;font:normal .45em Georgia;border:1px solid;border-radius:50%;width:1.25em;height:1.25em}.caption{text-align:center;font-size:13px;color:#abb5c6;padding:19px 0 0}
+.game{display:flex;flex-direction:column;min-height:650px;height:100dvh;gap:12px}.status{justify-content:space-around;font-size:15px}.status b{font-size:18px}.felt{position:relative;isolation:isolate;flex:1;min-height:345px;border-radius:42px;background:radial-gradient(ellipse,#187158,#0b4e40 68%,#062d29);border:4px solid #34313b;box-shadow:0 0 0 1px #b29158,0 5px 18px #0005,inset 0 0 40px #001c19;container-type:size}.felt:before{border-color:#edcd8273}.blackjack{display:flex;flex-direction:column;justify-content:space-evenly;text-align:center;gap:4px;padding:10px}.blackjack .card{font-size:min(18cqw,19cqh,93px)}.hand{gap:5px;margin:7px 0}.hand .card+.card{margin-left:-.24em}.hand.tight .card+.card{margin-left:-.62em}.zone{display:flex;justify-content:center;gap:8px}.split{width:48%;border:1px solid transparent;border-radius:13px;padding:5px 0}.split .card{font-size:min(12cqw,14cqh,72px)}.selected{border-color:#ffe09e;background:#0002}.active{color:#ffe19f}.notice{text-align:center;min-height:42px;display:grid;align-content:center;font-size:15px;line-height:1.4}.actions{gap:7px}.actions button{flex:1;padding:10px 5px;font-size:15px}.controls{display:grid;gap:9px}.wagers button{border-radius:30px;min-height:41px;font-size:14px}.chosen{border-color:var(--gold);color:var(--gold);background:#483929}.water{font:700 min(5cqw,22px) Georgia;letter-spacing:1px;color:#f2d799}.water small{display:block;letter-spacing:1px;margin-top:4px;font:12px system-ui;color:#d5e8dc}
+dialog{width:min(92%,420px);padding:22px;background:#1a2230;color:white;border:1px solid #53596a;border-radius:22px;line-height:1.5}dialog::backdrop{background:#020711c9}dialog p{margin:14px 0;color:#d7ddea;font-size:15px}dialog button{width:100%}
+.truco .card{font-size:min(14cqw,15cqh,75px)}.player,.played,.side,.tricks{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);text-align:center}.player{border:1px solid #577568;background:#152832;padding:5px 10px;border-radius:12px;min-width:65px;font-size:14px;font-weight:600}.player small{font-size:12px;display:block}.player.active{border-color:#ffdd8d;box-shadow:0 0 12px #ffdc7366}.side{font-size:12px;color:#fff1bf}.side .card{margin:4px auto;font-size:min(10cqw,11cqh,54px)}.tricks{display:flex;gap:5px}.tricks span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#062e2a;color:white;font-size:13px;border:1px solid #ffffff44}.tricks .won{background:#1a5aa2}.tricks .lost{background:#a23843}.played.winner .card{outline:3px solid #ffda84}.palm{display:flex;gap:10px;justify-content:center;min-height:85px;align-items:center}.palm button{padding:0;background:none;border:none;min-height:0}.palm .card{font-size:clamp(57px,min(19vw,9.4dvh),85px)}.palm button:disabled{opacity:.82}.palm button:hover:enabled{transform:translateY(-5px)}.palm button:enabled .card{outline:2px solid var(--gold)}.tiny{min-height:35px;font-size:14px}.partner{position:absolute;left:50%;top:21%;transform:translateX(-50%);display:flex;gap:3px}.partner .card{font-size:min(11cqw,11cqh)}@media(max-height:740px){.game{gap:7px}.game header{min-height:56px}.game .felt{min-height:305px}.palm .card{font-size:57px}.palm{min-height:81px}.notice{min-height:38px}.actions button{min-height:43px}.game{min-height:640px}}@media(max-width:360px){.actions button{font-size:13px}.player{min-width:54px;padding:4px 5px}.tile{padding:16px 5%}}
+.player{white-space:nowrap;padding-inline:7px}.selected:not(.split){background:none}.art{top:50%}.art .card{font-size:clamp(58px,min(18cqw,10dvh),99px)}.art .chip{top:min(4cqw,2dvh);font-size:clamp(35px,min(9cqw,6dvh),55px)}.art .chip+.chip{top:min(6cqw,3dvh)}
+@media(max-width:350px){.player{min-width:0;font-size:13px;padding:4px}.player small{font-size:11px}.tricks{gap:2px}.tricks span{width:20px;height:20px}}
+header #friends{width:auto;font-size:14px;border-radius:25px;color:var(--gold);padding:0 12px}
+.game header{gap:6px}.game header h1{font-size:clamp(17px,4.5vw,25px);text-align:center}
+dialog label{display:block;font-size:15px;margin:12px 0 6px}
+dialog input:not([type=radio]){width:100%;background:#0e141e;color:white;border:1px solid #515968;font:16px system-ui;padding:12px;border-radius:11px;margin:5px 0}
+#clubCode{text-transform:uppercase;letter-spacing:3px}.formats{display:flex;gap:6px}.formats label{flex:1;position:relative;margin:0}
+.formats span{display:block;padding:10px 2px;text-align:center;background:#101722;border:1px solid #414f63;border-radius:12px}
+.formats input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.formats input:checked+span{color:#39230a;background:var(--gold)}.formats input:focus-visible+span{outline:2px solid white}
+.dismiss{width:42px;font-size:24px;padding:0}.micro{font-size:14px}hr{border:none;border-top:1px solid #ffffff26;margin:19px 0 12px}#neterror{color:#ffb8a9}
+.waiting,.bjtable,.nettrick{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:10px}
+.waiting>strong{font:700 30px monospace;color:var(--gold);letter-spacing:5px}.chairs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;width:min(88%,440px)}
+.chairs button{font-size:14px;padding:6px;overflow-wrap:anywhere}.chairs button:disabled{opacity:1;background:#092f2a}.chairs small,.netseat small{display:block;font-size:12px}.chairs button.here{border-color:var(--gold);color:var(--gold)}
+.multi .status{flex-wrap:wrap;font-size:14px;gap:3px 8px}.multi .status span{max-width:46%;overflow-wrap:anywhere}
+.multi .on{color:var(--gold);border-color:var(--gold);box-shadow:0 0 10px #ffcc7455}
+.netseat,.netcard{position:absolute;transform:translate(-50%,-50%)}.netseat{width:min(27%,126px);padding:5px 2px;font-size:14px;line-height:1.23;background:#14232d;border:1px solid #67827e;border-radius:11px;overflow-wrap:anywhere}
+.netcard .card{font-size:min(13cqw,13cqh,68px)}.netcenter{font:20px Georgia}.tableinfo{display:flex;justify-content:space-between;font-size:13px;color:#ddd9cc}.allies{display:grid;gap:5px}.ally{font-size:12px}.ally .row{gap:2px}.ally .card{font-size:min(9cqw,9cqh)}
+.multi .controls{gap:7px}.multi .palm{min-height:0}.multi .palm .card{font-size:min(17vw,8.8dvh,76px)}.multi .notice{display:flex;justify-content:center;align-items:center;gap:8px;font-size:14px;min-height:24px}.multi .notice small{white-space:nowrap;color:var(--gold)}
+.bjtable{justify-content:space-evenly;gap:4px;padding:9px 0}.bjtable .card{font-size:min(16cqw,13cqh,80px)}.bjtable .hand{gap:0;margin:3px 0}.pair,.rivals{display:flex;justify-content:center;gap:5px}.rivals{width:96%}.rival{min-width:0;flex:1;max-width:32%;font-size:13px;overflow-wrap:anywhere;background:#092d29a8;border:1px solid #ffffff30;border-radius:12px;padding:5px 0}.rival small{font-size:12px}.rival .card{font-size:min(8.4cqw,9cqh,45px)}.rival .pair:has(.bjset+.bjset){flex-direction:column}.rival .pair:has(.bjset+.bjset) .card{font-size:min(7cqw,5.5cqh)}.mybj{border:1px solid transparent;border-radius:14px;padding:4px;max-width:95%}.mybj .pair:has(.bjset+.bjset) .card{font-size:min(12cqw,10cqh)}.playing{border-bottom:2px solid var(--gold)}.bjtable .hand.tight .card+.card{margin-left:-.67em}
+@media(max-height:740px){.multi{gap:6px}.multi .actions button{min-height:40px;padding:7px 5px}.multi .felt{min-height:315px}}
+@media(max-width:360px){.game header button,.game header .back{width:37px;height:37px}header #friends{padding:0 7px}.netseat{font-size:12px}.tableinfo{font-size:12px}}
+.brand{white-space:nowrap}.played.water{white-space:nowrap}
+@media(max-width:380px){.home header .eyebrow{letter-spacing:1px;font-size:10px}.brand{font-size:22px;gap:5px}}
+.profile{display:flex;align-items:center;gap:10px;color:#e1cc9f;font-size:14px}.profile button{width:auto;min-width:50px;border-radius:13px;font-size:14px;padding:0 10px}
+@media(max-width:420px){.profile{gap:6px}.profile span{max-width:23vw;text-overflow:ellipsis;overflow:hidden}.brand{font-size:22px;gap:4px}.brand svg{width:28px}}
+</style>
+</head><body><main id="app"></main><dialog id="help"></dialog>
+<script>
+const account='__BELIK_USERNAME__'
+if(typeof window!=='undefined'){
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+ window.addEventListener('storage',e=>{if(e.key==='belik.logout')location.replace('/')})
+}
+
+async function signOut(){
+ try{
+   const res=await fetch('/api/account/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+   if(!res.ok)throw Error()
+   localStorage.setItem('belik.logout',String(Date.now()))
+   location.replace('/')
+ }catch{alert('Não foi possível sair. Tente novamente.')}
+}
+
+const $=id=>document.getElementById(id),app=$('app'),route=location.pathname,mg=route==='/truco/mineiro',suits='♦♠♥♣'
+const logo='<a class="brand" href="/"><svg viewBox="0 0 40 40"><path d="M20 2C17 9 3 15 3 24Q4 35 17 29L13 37H27L23 29Q36 35 37 24C37 15 23 9 20 2Z"/><path fill="#14212c" d="M11 17L16 20L20 14L24 20L29 17L26 25H14Z"/></svg>Belik Cards</a>'
+function card(c){if(!c)return '<div class="card down" aria-label="Carta fechada"><em>♠</em></div>'
+ const s=c.slice(-1),r=c.slice(0,-1)
+ return '<div class="card '+('♦♥'.includes(s)?'hearts':'')+'" aria-label="'+c+'"><i>'+r+'</i><em>'+s+'</em><u>'+r+'</u></div>'}
+function deck(ranks){const d=ranks.flatMap(r=>[...suits].map(s=>r+s));for(let i=d.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function button(label,action,style='',disabled=false){return '<button class="'+style+'" onclick="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
+function tile(path,title,desc,color,cards,kicker){
+ return '<a class="tile '+color+'" href="'+path+'"><div><div class="eyebrow">'+kicker+'</div><h2>'+title+'</h2><p>'+desc+'</p></div><div class="art" aria-hidden="true">'+cards.map((c,i)=>card(c).replace('class="card','style="--r:'+((i-(cards.length-1)/2)*22-8)+'deg" class="card')).join('')+(path.startsWith('/truco')?'':'<div class="chip"></div><div class="chip"></div>')+'</div></a>'}
+function home(truco){
+ app.className='home'
+ app.innerHTML='<header>'+(truco?'<a href="/" aria-label="Menu principal" class="back">‹</a><h1>Truco</h1><span style="width:44px"></span>':logo+'<div class="profile"><span>'+account+'</span><button onclick="signOut()">Sair</button></div>')+'</header><div class="intro"><h1>'+(truco?'Escolha a modalidade':'Escolha seu jogo')+'</h1></div><div class="tiles">'+(truco?
+ tile('/truco/paulista','Paulista','Manilha pela vira','blue',['3♥','4♣'],'1 · 3 · 6 · 9 · 12')+tile('/truco/mineiro','Mineiro','Manilhas fixas','wine',['7♦','A♠','7♥','4♣'],'2 · 4 · 6 · 10 · 12'):
+ tile('/poker','Poker','Texas Hold’em','emerald',['A♥','A♠'],'2 a 8 jogadores')+tile('/blackjack','Blackjack','Até 4 contra a casa','blue',['A♣','K♦'],'Solo ou online')+tile('/truco','Truco','Paulista ou Mineiro','wine',['7♦','7♥','4♣'],'4 ou 6 jogadores'))+'</div><p class="caption">'+(truco?'Use Amigos para jogar online em qualquer modalidade.':'Apenas fichas virtuais · Sem dinheiro real')+'</p>'
+}
+function table(title,back,cls){
+ document.title=title+' • Belik Cards';app.className='game'
+ app.innerHTML='<header><a class="back" aria-label="Voltar" href="'+back+'">‹</a><h1>'+title+'</h1><button id="friends" onclick="onlineMenu()">Amigos</button><button aria-label="Como jogar" onclick="guide()">?</button></header><div class="status" id="status"></div><section class="felt '+cls+'" id="felt"></section><div class="notice" role="status" id="msg"></div><div class="controls" id="controls"></div>'
+}
+function guide(){
+ let rules=isBJ?bjHelp:truHelp
+ if(net){
+   const free=net.mode==='livre'
+   if(!isBJ){
+     const intro=free?'Cada um joga por si. Quem corre sai da mão e os demais respondem ao aumento em sequência. Se três jogadores vencerem uma vaza cada, ganha o primeiro vencedor ainda na disputa. O número ao lado do nome identifica o vencedor de cada vaza.':'Os lugares alternam entre A e B. O primeiro jogador humano de cada equipe, na ordem dos lugares, responde aos pedidos de aumento.'
+     rules=rules.replace(/Você e Theo.*?Mia\./,intro).replace('A primeira dupla a alcançar','O primeiro lado a alcançar').replace('Você decide pela dupla.','').replace('a outra dupla ganha o valor anterior',free?'você deixa a mão. Se sobrar só um jogador, ele recebe o valor anterior':'a outra equipe ganha o valor anterior').replace('veja as cartas do parceiro e decida',free?'decida':'veja as cartas da equipe e decida').replace('ambas as duplas','todos os lados')
+     if(free)rules+='<p>Se dois ou três jogadores chegarem à pontuação especial, a mão segue pelo valor inicial, sem aumentos.</p>'
+   }else rules=rules.replace('se você reiniciar sem saldo','na próxima rodada se o saldo ficar abaixo de 10')
+   rules+='<p>Todos confirmam a próxima mão. Dois prazos seguidos de 45 segundos sem responder passam o lugar a um bot. '+(isBJ?'Ao perder o prazo, a aposta é de 10 fichas ou a mão para.':'No seu turno, uma carta é jogada automaticamente se o prazo acabar.')+'</p>'
+ }
+ $('help').innerHTML='<h2>Como jogar</h2>'+rules+'<button class="primary" onclick="this.closest(\'dialog\').close()">Entendi</button>';$('help').showModal()
+}
+const bjHelp='<p>Chegue mais perto de 21 que a casa sem ultrapassar. Figuras valem 10. O ás vale 1 ou 11. A casa compra até 16 e para em qualquer 17.</p><p><b>Pedir</b> compra uma carta. <b>Parar</b> encerra a mão. <b>Dobrar</b> duplica a aposta e dá só mais uma carta.</p><p><b>Dividir</b> separa um par do mesmo valor em duas mãos com apostas iguais, uma vez por rodada. Cada ás dividido recebe só mais uma carta.</p><p>Blackjack natural paga 3:2, vitória comum paga 1:1 e empate devolve a aposta. Um 21 após divisão é vitória comum. A banca volta a 1.000 se você reiniciar sem saldo.</p>'
+let bank=1000,bet=50,shoe=[],dealer=[],hands=[],idx=0,phase='bet',message='',initial=0,houseTimer
+function value(c){let r=c.slice(0,-1);return r==='A'?11:Math.min(10,Number(r)||10)}
+function total(cs){let sum=cs.reduce((n,c)=>n+value(c),0),aces=cs.filter(c=>value(c)===11).length;while(sum>21&&aces-->0)sum-=10;return sum}
+function newBet(){
+ if(bank<10)bank=1000
+ if(bet>bank)bet=10
+ phase='bet';hands=[];dealer=[];message='Escolha a aposta para receber as cartas.';drawBJ()
+}
+function deal(){
+ if(phase!=='bet'||bet>bank)return
+ initial=bank;bank-=bet;shoe=deck('A 2 3 4 5 6 7 8 9 10 J Q K'.split(' '))
+ dealer=[shoe.pop(),shoe.pop()];hands=[{cs:[shoe.pop(),shoe.pop()],stake:bet}];idx=0;phase='play'
+ if(total(dealer)===21||total(hands[0].cs)===21)return settle()
+ drawBJ()
+}
+function bjMove(action){
+ if(phase!=='play')return
+ let h=hands[idx],cs=h.cs
+ if(action==='split'){
+   if(hands.length>1||cs.length!==2||value(cs[0])!==value(cs[1])||bank<h.stake)return
+   bank-=h.stake;hands.push({cs:[cs.pop(),shoe.pop()],stake:h.stake});cs.push(shoe.pop())
+   if(value(cs[0])===11)idx=2
+ }else if(action==='double'){
+   if(cs.length!==2||bank<h.stake)return
+   bank-=h.stake;h.stake*=2;cs.push(shoe.pop());idx++
+ }else if(action==='hit')cs.push(shoe.pop())
+ else if(action==='stand')idx++
+ while(idx<hands.length&&total(hands[idx].cs)>=21)idx++
+ if(idx===hands.length){phase='house';house();return}
+ drawBJ()
+}
+function house(){
+ if(phase!=='house')return
+ if(total(dealer)<17&&hands.some(h=>total(h.cs)<=21)){
+   drawBJ();houseTimer=setTimeout(()=>{dealer.push(shoe.pop());house()},580)
+ }else settle()
+}
+function settle(){
+ if(phase==='end')return
+ const d=total(dealer),natural=d===21&&dealer.length===2
+ for(const h of hands){
+   const t=total(h.cs),bj=hands.length===1&&t===21&&h.cs.length===2
+   let factor=t>21?0:natural?(bj?1:0):bj?2.5:d>21||t>d?2:t===d?1:0
+   bank+=h.stake*factor
+   h.result=factor===2.5?'Blackjack!':factor===2?'Vitória':factor===1?'Empate':t>21?'Estourou':'Derrota'
+ }
+ phase='end';const net=bank-initial
+ message=hands.map(h=>h.result).join(' / ')+' · '+(net>0?'+':'')+net+' fichas'
+ drawBJ()
+}
+function bjCards(cs,hidden=false){
+ return '<div class="hand '+(cs.length>4?'tight':'')+'">'+(cs.length?cs.map((c,i)=>card(hidden&&i===1?null:c)).join(''):card()+card())+'</div>'
+}
+function drawBJ(){
+ const active=phase==='play',empty=phase==='bet',h=hands[idx]
+ $('status').innerHTML='<span>Saldo <b>'+bank+'</b></span><span>Aposta <b>'+(empty?bet:hands.reduce((n,x)=>n+x.stake,0))+'</b></span>'
+ $('felt').innerHTML='<div>Casa '+(empty?'':'· '+(active?value(dealer[0]):total(dealer)))+bjCards(dealer,active)+'</div><div class="water">BLACKJACK <small>Paga 3:2 · Casa para em 17</small></div><div class="zone">'+(empty?'<div>'+bjCards([])+'Você</div>':hands.map((x,i)=>'<div class="'+(hands.length===2?'split ':'')+(active&&i===idx?'selected':'')+'">'+bjCards(x.cs)+(hands.length===1?'Você':'Mão '+(i+1))+' · <b>'+total(x.cs)+'</b>'+(hands.length===2?'<br><small>'+(x.result||x.stake+' fichas')+'</small>':'')+'</div>').join(''))+'</div>'
+ $('msg').textContent=active?(hands.length===2?'Jogue a mão '+(idx+1):'Sua vez')+' · '+total(h.cs)+' pontos':phase==='house'?'Vez da casa…':message
+ const row=s=>'<div class="actions">'+s+'</div>'
+ if(empty)$('controls').innerHTML='<div class="actions wagers">'+[10,50,100,200,500].map(n=>button(n,'bet='+n+';drawBJ()',bet===n?'chosen':'',n>bank)).join('')+'</div>'+row(button('Distribuir · '+bet,"deal()",'primary'))
+ else if(active)$('controls').innerHTML=row(button('Pedir',"bjMove('hit')",'green')+button('Parar',"bjMove('stand')",'primary'))+row(button('Dobrar',"bjMove('double')",'',h.cs.length!==2||bank<h.stake)+button('Dividir',"bjMove('split')",'',hands.length!==1||h.cs.length!==2||value(h.cs[0])!==value(h.cs[1])||bank<h.stake))
+ else $('controls').innerHTML=phase==='house'?'':row(button(bank<10?'Reiniciar com 1.000 fichas':'Nova rodada','newBet()','primary'))
+}
+const levels=mg?[2,4,6,10,12]:[1,3,6,9,12],ranks='4567QJKA23',fixed=['7♦','A♠','7♥','4♣'],limit=mg?10:11,players=['Você','Luna','Theo','Mia']
+const truHelp='<p>Você e Theo jogam contra Luna e Mia. A primeira dupla a alcançar 12 pontos vence. Toque numa carta para jogar. Ganha a mão quem vencer duas das três vazas.</p><p><b>Da mais forte à mais fraca</b><br>Manilhas, 3, 2, A, K, J, Q, 7, 6, 5 e 4.</p><p>'+(mg?'As manilhas são fixas, da maior à menor, 4♣, 7♥, A♠ e 7♦.':'A manilha é o valor seguinte à vira na sequência 4, 5, 6, 7, Q, J, K, A, 2, 3, 4. Entre manilhas vale ♣ acima de ♥, depois ♠ e ♦.')+'</p><p><b>Truco</b> aumenta o valor da mão. A sequência é '+levels.join(' · ')+'. Você decide pela dupla. Ao correr, a outra dupla ganha o valor anterior.</p><p>Empate favorece a dupla que venceu primeiro. Se a primeira vaza empatar, vence quem ganhar a próxima. Três empates anulam a mão.</p><p>Com '+limit+' pontos, veja as cartas do parceiro e decida se joga por '+levels[1]+' ou corre e entrega '+levels[0]+'. Se ambas as duplas chegarem a '+limit+', a mão de ferro é jogada às cegas.</p>'
+let points=[0,0],cards,turn,starter=-1,trick,historyT,up,power,level,raiser,offer,special,iron,state,notice,winners=[],clock,handNo=0,asked
+function strength(c){const m=mg?fixed.indexOf(c):c[0]===power?suits.indexOf(c[1]):-1;return m<0?ranks.indexOf(c[0]):10+m}
+function delay(fn,ms=740){clearTimeout(clock);clock=setTimeout(()=>{if($('help').open)delay(fn,350);else fn()},ms)}
+function newTru(){
+ clearTimeout(clock)
+ if(points.some(n=>n>=12)){points=[0,0];starter=-1;handNo=0}
+ starter=(starter+1)%4;handNo++;turn=starter
+ const d=deck([...ranks]);cards=players.map(()=>d.splice(0,3))
+ up=mg?null:d.pop();power=mg?'':ranks[(ranks.indexOf(up[0])+1)%10]
+ level=0;raiser=-1;offer=-1;historyT=[];trick=[];winners=[];asked=new Set()
+ special=points.indexOf(limit);iron=points.every(n=>n===limit)
+ if(special!==-1&&!iron){
+   state='choice';notice='Mão de '+limit+' · '+(special===0?'Veja as cartas de Theo. Jogar por '+levels[1]+'?':'Adversários decidindo…')
+   drawT()
+   if(special===1)delay(()=>choice([...cards[1],...cards[3]].filter(c=>strength(c)>=7).length>=2||Math.random()<.3),1350)
+ }else resume()
+}
+function choice(yes){
+ if(state!=='choice')return
+ if(!yes)return endHand(1-special,'A dupla correu')
+ level=1;resume()
+}
+function mayRaise(team){return special<0&&level<levels.length-1&&raiser!==team}
+function resume(prefix=''){
+ state='play';offer=-1
+ notice=prefix+(turn===0?(iron?'Mão de ferro · Escolha às cegas':'Sua vez · Escolha uma carta'):'Vez de '+players[turn])
+ drawT()
+ if(turn!==0)delay(botT,prefix?1350:710)
+}
+function ask(team){
+ if(!mayRaise(team)||state!=='play'||turn%2!==team)return
+ offer=team;promptT()
+}
+function promptT(){
+ state='offer'
+ notice=(offer?'Eles pediram ':'Vocês pediram ')+(level===0?'truco':'aumento')+' · Vale '+levels[level+1]+'?'
+ drawT()
+ if(offer===0)delay(()=>{
+   let best=Math.max(...cards[1].map(strength),...cards[3].map(strength))
+   let confidence=(best+Math.random()*5)+(historyT.includes(1)?2:0)
+   respond(confidence<6+level*1.65?'run':confidence>14+level&&level+2<levels.length&&Math.random()<.46?'raise':'accept')
+ },1150)
+}
+function respond(action){
+ if(state!=='offer')return
+ if(action==='run')return endHand(offer,offer===1?'Vocês correram':'Eles correram')
+ if(action==='raise'&&level+2>=levels.length)return
+ level++;raiser=offer
+ if(action==='raise'){offer=1-offer;promptT();return}
+ resume('Aceito por '+levels[level]+' · ')
+}
+function botT(){
+ if(state!=='play'||turn===0)return
+ const cs=cards[turn],order=cs.map((c,i)=>i).sort((a,b)=>strength(cs[a])-strength(cs[b]))
+ if(iron)return playT(Math.floor(Math.random()*cs.length))
+ const team=turn%2,key=turn+'-'+historyT.length
+ if(team===1&&mayRaise(team)&&!asked.has(key)){
+   asked.add(key)
+   if(Math.random()<(strength(cs[order.at(-1)])>=10?.44:.08))return ask(team)
+ }
+ const best=Math.max(-1,...trick.map(t=>strength(t.c)))
+ const partnerAhead=trick.some(t=>strength(t.c)===best&&t.i%2===team)
+ const beat=order.find(k=>strength(cs[k])>best)
+ playT(!trick.length?(historyT.length?order.at(-1):order[Math.floor(order.length/2)]):partnerAhead?order[0]:beat??order[0])
+}
+function playT(k){
+ if(state!=='play'||!cards[turn][k])return
+ const c=cards[turn].splice(k,1)[0]
+ trick.push({i:turn,c});turn=(turn+1)%4
+ if(trick.length<4)return resume()
+ const best=Math.max(...trick.map(t=>strength(t.c)))
+ winners=trick.filter(t=>strength(t.c)===best).map(t=>t.i)
+ const team=winners.every(i=>i%2===winners[0]%2)?winners[0]%2:-1
+ historyT.push(team)
+ if(team>=0)turn=winners[0]
+ state='trick';notice=team===-1?'Vaza empatada':(team===0?'Vocês venceram':'Eles venceram')+' a '+historyT.length+'ª vaza'
+ drawT()
+ delay(()=>{
+   const [a,b,c]=historyT
+   if(historyT.length===2&&(a===b||a<0||b<0)&&Math.max(a,b)>=0)return endHand(Math.max(a,b))
+   if(historyT.length===3)return endHand(c<0?a:c)
+   trick=[];winners=[];resume()
+ },1650)
+}
+function endHand(team,reason=''){
+ clearTimeout(clock);state='end'
+ if(team>=0)points[team]+=levels[level]
+ const done=points.some(x=>x>=12)
+ notice=(reason?reason+' · ':'')+(team<0?'Mão empatada':(team===0?'Vocês':'Eles')+(done?' venceram a partida!':' ganharam a mão')+' +'+levels[level])
+ drawT()
+}
+function drawT(){
+ $('status').innerHTML='<span>Nós <b>'+points[0]+'</b></span><span>Mão '+handNo+' · Vale <b>'+levels[level]+'</b></span><span>Eles <b>'+points[1]+'</b></span>'
+ const pos=(x,y)=>' style="--x:'+x+'%;--y:'+y+'%"'
+ const seats=[[50,92],[14,50],[50,8],[86,50]],places=[[50,70],[34,49],[50,28],[66,49]]
+ let html=players.map((name,i)=>'<div class="player '+(state==='play'&&turn===i?'active':'')+'"'+pos(...seats[i])+'>'+name+'<small>'+(i===2?'Parceiro':cards[i].length+' carta'+(cards[i].length===1?'':'s'))+'</small></div>').join('')
+ html+=trick.map(({i,c})=>'<div class="played '+(winners.includes(i)?'winner':'')+'"'+pos(...places[i])+'>'+card(c)+'</div>').join('')
+ html+='<div class="side"'+pos(16,19)+'>'+(mg?'Manilhas<br><b>4♣ 7♥<br>A♠ 7♦</b>':'Vira'+card(up)+'<b>Manilha '+power+'</b>')+'</div>'
+ html+='<div class="tricks"'+pos(83,16)+'>'+[0,1,2].map(k=>'<span class="'+(historyT[k]===0?'won':historyT[k]===1?'lost':'')+'">'+(historyT[k]===0?'N':historyT[k]===1?'E':historyT[k]===-1?'=':k+1)+'</span>').join('')+'</div>'
+ if(state==='choice'&&special===0)html+='<div class="partner" style="top:39%">'+cards[2].map(card).join('')+'</div>'
+ if(!trick.length&&state!=='choice')html+='<div class="played water"'+pos(50,50)+'>'+(iron?'Mão de ferro':'♠ Belik Cards')+'</div>'
+ $('felt').innerHTML=html
+ $('msg').textContent=notice
+ const myTurn=state==='play'&&turn===0
+ let actions=''
+ if(state==='end')actions=button(points.some(x=>x>=12)?'Nova partida':'Próxima mão','newTru()','primary')
+ else if(state==='choice'&&special===0)actions=button('Correr','choice(false)','red')+button('Jogar por '+levels[1],'choice(true)','primary')
+ else if(state==='offer'&&offer===1)actions=button('Correr',"respond('run')",'red')+button('Aceitar '+levels[level+1],"respond('accept')",'green')+(level+2<levels.length?button('Pedir '+levels[level+2],"respond('raise')",'primary'):'')
+ else actions=button(special>=0?'Aumento bloqueado':level===levels.length-1?'Valor máximo':level?'Pedir '+levels[level+1]:'Truco · '+levels[1],'ask(0)','primary',!myTurn||!mayRaise(0))
+ $('controls').innerHTML='<div class="palm">'+cards[0].map((c,i)=>button(card(iron?null:c),'playT('+i+')','',!myTurn)).join('')+'</div><div class="actions">'+actions+'</div>'
+}
+let net=null,networkTimer,sending=false,deadlineOnline=0,oldAction
+const gameKey=route.split('/').pop(),isBJ=gameKey==='blackjack'
+const onlineKey='belik.room.'+account+'.'+gameKey
+function netDialog(title,html){
+ const el=$('help')
+ el.innerHTML='<div class="spread"><h2>'+title+'</h2><button class="dismiss" onclick="this.closest(\'dialog\').close()" aria-label="Fechar">×</button></div>'+html+'<div id="neterror" role="alert"></div>'
+ if(!el.open)el.showModal()
+}
+function sendBtn(text,op,k,style='',disabled=false){
+ return button(text,"onlineSend('"+op+"',"+JSON.stringify(k??null)+")",style,disabled)
+}
+function onlineMenu(){
+ if(net&&!net.p)return
+ if(net){
+   netDialog('Sala '+net.code,'<p>'+formatRoom()+' · '+net.p.filter(x=>!x.bot).length+' de '+net.p.length+' jogadores</p>'+button('Copiar código','copyOnline(this)','primary')+'<p>Cada decisão tem 45 segundos. Duas ausências seguidas passam seu lugar a um bot. Volte pelo mesmo navegador para retomar a partida.</p>'+sendBtn('Sair da sala','leave',null,'red'))
+   return
+ }
+ const saved=localStorage[onlineKey]
+ const options=isBJ?[[2,'2'],[3,'3'],[4,'4']]:[['livre','1x1x1x1'],['2x2','2x2'],['3x3','3x3']]
+ netDialog('Jogar com amigos',(saved&&/^[A-Z2-9]{6}$/.test(saved)?button('Voltar à sala '+saved,"onlineSend('resume')",'green'):'')+
+ '<label>Usuário<input readonly id="alias" maxlength="10" placeholder="Apelido" autocomplete="off"></label><label>'+(isBJ?'Jogadores, incluindo você':'Formato do Truco')+'</label><div class="formats">'+options.map(([v,t])=>'<label><input type="radio" name="format" value="'+v+'" '+(v===(isBJ?4:'2x2')?'checked':'')+'><span>'+t+'</span></label>').join('')+'</div><p class="micro">'+(isBJ?'Todos enfrentam a mesma casa, cada um com suas fichas.':'No 1x1x1x1, cada jogador tem seu próprio placar.')+' Bots completam os lugares livres.</p>'+sendBtn('Criar sala','create',null,'primary')+'<hr><label>Código da sala<input id="clubCode" maxlength="6" placeholder="ABC234" autocapitalize="characters"></label>'+sendBtn('Entrar na sala','join',null,'green'))
+ $('alias').value=account
+}
+async function copyOnline(el){try{await navigator.clipboard.writeText(net.code);el.textContent='Código copiado'}catch{el.textContent=net.code}}
+function formatRoom(){return isBJ?'Blackjack':net.mode==='livre'?'1x1x1x1':net.mode}
+function resetOnline(){
+ sessionStorage.removeItem(onlineKey);clearTimeout(networkTimer);net=null
+ $('help').close();app.classList.remove('multi');$('friends').textContent='Amigos'
+ $('felt').className='felt '+(isBJ?'blackjack':'truco')
+ if(isBJ){bank=1000;newBet()}else{points=[0,0];starter=-1;handNo=0;newTru()}
+}
+async function onlineSend(op,k,expected){
+ if(sending){
+   if(sending==='poll'&&op!=='poll')oldAction=[op,k,{step:net.step,round:net.round}]
+   return
+ }
+ sending=op;clearTimeout(networkTimer)
+ try{
+   const joining=['create','join','resume'].includes(op)
+   const code=op==='join'?$('clubCode').value.toUpperCase().trim():op==='resume'?localStorage[onlineKey]:net?.code
+   const name=account
+   const choice=document.querySelector('input[name=format]:checked')?.value
+   const resp=await fetch('/api/club',{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(9000),body:JSON.stringify({op:op==='resume'?'join':op,k,code,account,name,game:gameKey,mode:choice,size:Number(choice),round:net?.round,step:net?.step,...expected})})
+   if(resp.status===401){location.reload();return}
+   if(!resp.ok)throw Error()
+   const data=await resp.json()
+   if(op==='leave'){delete localStorage[onlineKey];resetOnline();return}
+   if(data.error){
+     if(net){resetOnline();onlineMenu()}
+     if($('neterror'))$('neterror').textContent=data.error
+     return
+   }
+   if(joining||!net?.p){
+     clearTimeout(clock);clearTimeout(houseTimer);$('help').close()
+     sessionStorage[onlineKey]=localStorage[onlineKey]=data.code
+     app.classList.add('multi');$('friends').textContent=data.code
+   }
+   const changed=net?.step!==data.step
+   net=data;deadlineOnline=Date.now()+data.remaining
+   if(changed)drawOnline()
+ }catch{
+   if(net){$('msg').textContent='Reconectando à sala…';net.step=-1}
+   else if($('neterror'))$('neterror').textContent='Falha na conexão. Tente novamente.'
+ }finally{
+   sending=false
+   const queued=oldAction;oldAction=null
+   if(net&&queued)onlineSend(...queued)
+   else if(net)networkTimer=setTimeout(()=>onlineSend('poll'),net.phase==='lobby'?1450:940)
+ }
+}
+function drawOnline(){
+ const r=net,me=r.p[r.i],mine=r.actor===r.i&&!me.pending
+ const player=k=>r.p[k].pending?'Bot':r.p[k].name
+ const who=k=>k===r.i?'Você':player(k)
+ const team=t=>r.mode==='livre'?who(t):'Equipe '+(t?'B':'A')
+ const actions=s=>'<div class="actions">'+s+'</div>'
+ const controls=$('controls'),felt=$('felt')
+ const sel=k=>k===r.actor?' on':''
+ let msg='',buttons=''
+ felt.className='felt onlinefelt'
+ if(r.phase==='lobby'){
+   $('status').innerHTML='<b>'+formatRoom()+'</b><span>'+r.p.filter(x=>!x.bot).length+'/'+r.p.length+' jogadores</span>'
+   felt.innerHTML='<div class="waiting"><small>CÓDIGO DA SALA</small><strong>'+r.code+'</strong>'+button('Copiar código','copyOnline(this)','tiny')+'<div class="chairs">'+r.p.map((p,k)=>'<button '+(p.bot?'onclick="onlineSend(\'swap\','+k+')"':'disabled')+' class="'+(k===r.i?'here':'')+'"><small>'+(!isBJ&&r.mode!=='livre'?team(p.team):'Lugar '+(k+1))+'</small>'+(p.bot?'Livre':p.name+(k===r.i?' • Você':''))+'</button>').join('')+'</div></div>'
+   msg='Toque em um lugar livre para trocar. Bots completam a mesa.'
+   buttons=actions(sendBtn('Sair','leave',null,'red')+(r.host===r.i?sendBtn('Iniciar partida','start',null,'primary'):button('Aguardando início','','',true)))
+ }else if(isBJ){
+   $('status').innerHTML='<span>Saldo <b>'+me.bank+'</b></span><span>Rodada '+r.round+'</span><span>Aposta <b>'+(me.hands.reduce((n,h)=>n+h.stake,0)||me.wager||0)+'</b></span>'
+   const drawH=(p,k)=>p.hands.map((h,j)=>'<div class="bjset '+(k===r.actor&&j===r.index?'playing':'')+'">'+bjCards(h.cards)+'<small>'+(h.result||'')+' <b>'+total(h.cards)+'</b></small></div>').join('')
+   felt.innerHTML='<div class="bjtable"><section>Casa '+(r.dealer.length?'· '+total(r.dealer.filter(Boolean)):'')+bjCards(r.dealer)+'</section><div class="rivals">'+r.p.map((p,k)=>k===r.i?'':'<div class="rival'+sel(k)+'"><strong>'+player(k)+'</strong><div class="pair">'+drawH(p,k)+'</div><small>'+(r.phase==='end'?(p.net>0?'+':'')+p.net:p.wager?p.wager+' fichas':'Apostando…')+'</small></div>').join('')+'</div><section class="mybj'+sel(r.i)+'"><div class="pair">'+(drawH(me,r.i)||bjCards([]))+'</div>Você</section></div>'
+   if(r.phase==='bets'){
+     msg=me.wager?'Aguardando as outras apostas':'Escolha sua aposta'
+     if(!me.wager)buttons=actions([10,50,100,200,500].map(v=>sendBtn(v,'bet',v,'primary',me.bank<v)).join(''))
+   }else if(r.phase==='bj'){
+     msg=mine?'Sua vez · Mão '+(r.index+1):'Vez de '+player(r.actor)
+     if(mine){
+       const h=me.hands[r.index],cs=h.cards,lock=cs.length!==2||me.bank<h.stake
+       buttons=actions(sendBtn('Pedir','hit',null,'green')+sendBtn('Parar','stand',null,'primary'))+actions(sendBtn('Dobrar','double',null,'',lock)+sendBtn('Dividir','split',null,'',lock||me.hands.length!==1||value(cs[0])!==value(cs[1])))
+     }
+   }else msg=r.phase==='dealer'?'Vez da casa':r.note+' · Você '+(me.net>0?'+':'')+me.net+' fichas'
+ }else{
+   const free=r.mode==='livre',N=r.p.length
+   $('status').innerHTML=r.scores.map((s,t)=>'<span class="'+(t===me.team?'gold':'')+'">' +(free?(t+1)+' · ':'')+team(t)+' <b>'+s+'</b></span>').join('')
+   const layout=N===6?[[50,89],[16,71],[16,31],[50,11],[84,31],[84,71]]:[[50,89],[16,50],[50,11],[84,50]]
+   const pos=(x,y)=>' style="left:'+x+'%;top:'+y+'%"'
+   const multi= r.phase==='choice'&&mine?r.p.filter((p,k)=>p.team===me.team&&k!==r.i).map(p=>'<div class="ally">'+p.name+'<div class="row">'+p.cards.map(card).join('')+'</div></div>').join(''):''
+   felt.innerHTML='<div class="nettrick">'+r.p.map((p,k)=>{
+     const [x,y]=layout[(k+N-r.i)%N],c=r.plays.find(u=>u.i===k)
+     return '<div class="netseat'+sel(k)+'"'+pos(x,y)+'>'+who(k)+'<small>'+(p.out?'Correu':(free?'':(p.team?'B':'A')+' · ')+p.cards.length+(p.cards.length===1?' carta':' cartas'))+'</small></div>'+(c?'<div class="netcard"'+pos(50+(x-50)*.50,50+(y-50)*.54)+'>'+card(c.c)+'</div>':'')
+   }).join('')+(multi?'<div class="allies">'+multi+'</div>':!r.plays.length?'<div class="netcenter">'+(r.iron?'Mão de ferro':formatRoom())+'<br><b>Vale '+levels[r.level]+'</b></div>':'')+'</div>'
+   const info='<div class="tableinfo"><span>'+(mg?'4♣ 7♥ A♠ 7♦':'Vira '+r.up+' · Manilha '+r.power)+'</span><span>Vale '+levels[r.level]+'</span><span>Vazas '+(r.history.map(x=>x<0?'=':free?String(x+1):x?'B':'A').join(' ')||'—')+'</span></div>'
+   const can=mine&&r.phase==='play'
+   const palm='<div class="palm">'+me.cards.map((c,k)=>sendBtn(card(c),'card',k,'',!can)).join('')+'</div>'
+   buttons=info+(r.phase==='end'?'':palm)
+   if(r.phase==='play'){
+     msg=can?(r.iron?'Escolha às cegas':'Sua vez · Jogue uma carta'):'Vez de '+player(r.actor)
+     if(!r.locked&&r.level<4&&r.raiser!==me.team)buttons+=actions(sendBtn((r.level?'Pedir ':'Truco · ')+levels[r.level+1],'raise',null,'primary',!can))
+   }else if(['offer','choice'].includes(r.phase)){
+     const offer=r.phase==='offer'
+     msg=(offer?team(r.bid)+' pediu '+levels[r.level+1]:'Mão de '+limit)+' · '+(mine?'Aceitar?':player(r.actor)+' decide')
+     if(mine)buttons+=actions(sendBtn('Correr','run',null,'red')+sendBtn('Aceitar '+levels[r.level+1],'accept',null,'green')+(offer&&r.level<3?sendBtn('Pedir '+levels[r.level+2],'raise',null,'primary'):''))
+   }else msg=r.note
+ }
+ if(r.phase==='end'){
+   const n=r.p.filter(x=>!x.bot&&!x.pending)
+   buttons+=actions(sendBtn((me.ready?'Confirmado':r.scores.some(x=>x>=12)?'Nova partida':'Continuar')+' · '+n.filter(x=>x.ready).length+'/'+n.length,'ready',null,'primary',me.ready||me.pending))
+ }
+ if(me.pending){msg='Lugar reservado · Você joga na próxima mão';buttons=''}
+ if(me.misses)msg+=' · 1 falta'
+ $('msg').innerHTML=msg+(['bets','end'].includes(r.phase)||r.actor>=0&&!r.p[r.actor].bot&&!r.p[r.actor].pending?'<small id="netclock"></small>':'')
+ controls.innerHTML=buttons
+}
+function initOnline(){
+ setInterval(()=>{if($('netclock'))$('netclock').textContent=Math.max(0,Math.ceil((deadlineOnline-Date.now())/1000))+' s'},250)
+ const code=sessionStorage[onlineKey]
+ if(code){
+   net={code,step:-1}
+   $('controls').innerHTML='';$('msg').textContent='Retomando a sala…';onlineSend('poll')
+ }
+}
+
+if(route==='/'||route==='/truco')home(route==='/truco')
+else if(route==='/blackjack'){table('Blackjack','/','blackjack');newBet()}
+else{table('Truco '+(mg?'Mineiro':'Paulista'),'/truco','truco');newTru()}
+if(!['/','/truco'].includes(route)&&typeof sessionStorage!=='undefined')initOnline()
+</script></body></html>
